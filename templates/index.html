@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Жена на час</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Жена на час</h1>
+
+<div class="cards">
+
+{% for woman in women %}
+
+<div class="card">
+
+<h2>{{ woman.name }}</h2>
+
+<img src="{{ url_for('static', filename='images/' + woman.image) }}"
+width="250">
+
+<p>Возраст: {{ woman.age }}</p>
+
+<p>Вес: {{ woman.weight }} кг</p>
+
+<p>Цена за час: {{ woman.hour_price }} ₽</p>
+
+<p>Цена за ночь: {{ woman.night_price }} ₽</p>
+
+<p>{{ woman.description }}</p>
+
+<a href="/booking/{{ woman.id }}">
+    <button>Забронировать</button>
+</a>
+
+</div>
+
+
+
+{% endfor %}
+</div>
+
+</body>
+</html>

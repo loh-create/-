@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Бронирование</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="booking">
+
+<h1>Бронирование</h1>
+
+<h2>{{ woman.name }}</h2>
+
+<img src="{{ url_for('static', filename='images/' + woman.image) }}" width="250">
+
+<p>Цена за час: {{ woman.hour_price }} ₽</p>
+
+<form action="/success" method="POST">
+
+<p>Дата</p>
+<input type="date" name="date">
+
+<p>Время</p>
+<input type="time" name="time">
+
+<p>Количество часов</p>
+<input
+type="number"
+id="hours"
+name="hours"
+value="1"
+min="1"
+onchange="calculate()">
+
+<p>Телефон</p>
+<input type="text" name="phone">
+
+<h2 id="price">
+Стоимость: {{ woman.hour_price }} ₽
+</h2>
+
+<button>Отправить заявку</button>
+
+</form>
+
+<br><br>
+
+<a href="/">
+    <button>← На главную</button>
+</a>
+
+<script>
+
+let price = {{ woman.hour_price }};
+
+function calculate(){
+
+let hours = document.getElementById("hours").value;
+
+document.getElementById("price").innerHTML =
+"Стоимость: " + (price * hours) + " ₽";
+
+}
+
+</script>
+
+</div>
+
+</body>
+</html>
